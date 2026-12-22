@@ -20,12 +20,12 @@ const TABS: AdminTab[] = ["startups", "mentors", "business"];
 
 function Problem({ text }: { text: string }) {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-50 px-6">
+    <main className="min-h-screen flex items-center justify-center bg-background px-6">
       <div className="max-w-sm text-center space-y-2">
-        <h1 className="font-heading text-xl font-bold text-slate-900">
+        <h1 className="text-xl font-bold text-foreground">
           Məlumat yüklənmədi
         </h1>
-        <p className="text-sm text-slate-500">{text}</p>
+        <p className="text-sm text-muted-foreground">{text}</p>
       </div>
     </main>
   );

@@ -94,6 +94,14 @@ export function normaliseEmail(email: string): string {
   return email.trim().toLowerCase();
 }
 
+/**
+ * An email as a literal `ilike` pattern. `_` is legal in an address but matches
+ * any character in LIKE, so unescaped it could return somebody else's row.
+ */
+export function emailPattern(email: string): string {
+  return normaliseEmail(email).replace(/[\\%_]/g, "\\$&");
+}
+
 export type RegisteredAs = "startup" | "mentor";
 
 /**
@@ -105,7 +113,7 @@ export type RegisteredAs = "startup" | "mentor";
 export async function registrationsFor(
   email: string,
 ): Promise<RegisteredAs[]> {
-  const wanted = normaliseEmail(email);
+  const wanted = emailPattern(email);
   const db = privilegedClient();
 
   const [startup, mentor] = await Promise.all([

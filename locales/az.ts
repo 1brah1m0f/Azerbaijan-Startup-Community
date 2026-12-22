@@ -13,25 +13,17 @@ export const az = {
   },
 
   nav: {
-    startups: "Startaplar",
-    mentors: "Mentorlar",
-    opportunities: "İmkanlar",
     about: "Haqqımızda",
     login: "Giriş",
-    joinStartup: "Startup kimi qoşul",
-    joinMentor: "Mentor ol",
-    menu: "Menyu",
     switchLang: "Dili dəyiş / Switch language",
-    toggleTheme: "Gündüz / gecə rejimi",
   },
 
   hero: {
-    titleLead: "İdeyan varsa, başlamaq üçün",
-    titleAccent: "doğru yerdəsən.",
-    sub: "İdeya mərhələsindən böyüyən startaplara qədər — founder-ları, mentorları və ekosistemin imkanlarını bir araya gətiririk.",
-    ctaStartup: "Startup kimi qoşul",
-    ctaMentor: "Mentor kimi qoşul",
-    note: "Sadəcə ideyan var? Bu da qoşulmaq üçün kifayətdir.",
+    title: "Azərbaycanın startaplarının böyüdüyü yer",
+    description:
+      "Startap qurmaq çətindir. Doğru icmanı tapmaq isə olmamalıdır. Azərbaycanın texnologiya ekosistemini formalaşdıran yüzlərlə təsisçiyə qoşulun.",
+    joinNow: "İndi qoşul",
+    browseStartups: "Startaplara bax",
   },
 
   stage: {
@@ -80,20 +72,59 @@ export const az = {
   },
 
   startups: {
-    eyebrow: "Ekosistem",
-    title: "ASC Startup Network",
-    sub: "Azərbaycanda qurulan startapların açıq bazası. Sektoruna, mərhələsinə və axtardığı dəstəyə görə tanış ol.",
-    filterAll: "Hamısı",
-    filterStage: "Mərhələ",
-    filterSector: "Sektor",
-    filterLooking: "Axtarır",
-    labelStage: "Mərhələ",
-    labelLooking: "Axtarır",
-    website: "Sayt",
-    todo: "Dəqiqləşdirilir",
-    empty: "Bu filtrlərə uyğun startup tapılmadı.",
-    bottomTitle: "Startup-ın burada görünsün.",
-    cta: "Startup-ını əlavə et",
+    title: "Startaplar",
+    sub: "Kimlərin qurduğunu kəşf edin və ya öz startapınızı xəritəyə əlavə edin.",
+    seeMore: "Daha çox",
+  },
+
+  events: {
+    title: "Tədbirlər və görüşlər",
+    sub: "Startap tədbirləri, görüşlər və şəbəkələşmə axşamlarından xəbərdar olun.",
+    seeMore: "Daha çox",
+    items: [
+      {
+        title: "Startap Demo Günü",
+        description: "Gəlin əlaqə saxlayaq və birlikdə böyüyək!",
+      },
+      {
+        title: "Təsisçilər Qəhvəsi",
+        description: "İlk dəfə startap quranlar üçün rahat səhər görüşü.",
+      },
+      {
+        title: "İnvestor Gecəsi",
+        description: "İdeyanızı mələk investorlara və erkən fondlara təqdim edin.",
+      },
+      {
+        title: "Məhsul Seminarı",
+        description: "MVP-nizi daha sürətli hazırlamaq üzrə praktiki sessiya.",
+      },
+      {
+        title: "Texnologiyada Qadınlar",
+        description: "Startap quran qadınlarla hekayələr və şəbəkələşmə.",
+      },
+      {
+        title: "Hakaton Həftəsonu",
+        description: "Yeni məhsul qurmaq və təqdim etmək üçün 48 saat.",
+      },
+      {
+        title: "Böyümə Söhbətləri",
+        description: "İlk min istifadəçinizi tapmaq üçün taktikalar.",
+      },
+      {
+        title: "Dizayn Görüşü",
+        description: "Məhsulları parlaq edən detallar, kraft və müzakirə.",
+      },
+      {
+        title: "İcma Qarışığı",
+        description: "Bütün ekosistem üçün ayın sonu toplantısı.",
+      },
+    ],
+  },
+
+  join: {
+    startup: "Startup",
+    mentor: "Mentor",
+    business: "Biznes",
   },
 
   mentors: {
@@ -292,14 +323,7 @@ export const az = {
   },
 
   footer: {
-    about: "Haqqımızda",
-    opportunities: "İmkanlar",
-    startups: "Startaplar",
-    mentors: "Mentorlar",
-    contact: "Əlaqə",
-    copy: "© 2026 Azerbaijan Startup Community. Bütün hüquqlar qorunur.",
-    instagram: "Instagram",
-    linkedin: "LinkedIn",
+    poweredBy: "Powered by",
   },
 
   account: {

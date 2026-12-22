@@ -1,22 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Geologica, Inter } from "next/font/google";
 import { LangProvider } from "@/components/providers/LangProvider";
 import { ModalProvider } from "@/components/providers/ModalProvider";
 import { az } from "@/locales/az";
-import { themeInitScript } from "@/lib/theme-script";
 import "./globals.css";
 
+// latin-ext carries ə, ğ, ş and ı, which the Azerbaijani copy needs.
 const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500", "600", "700", "800"],
   variable: "--font-inter",
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const geologica = Geologica({
+  variable: "--font-geologica",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-heading",
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -34,10 +33,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#071024" },
-  ],
+  themeColor: "#eaeaeb",
 };
 
 export default function RootLayout({
@@ -48,13 +44,10 @@ export default function RootLayout({
   return (
     <html
       lang="az"
-      className={`${inter.variable} ${spaceGrotesk.variable} scroll-smooth`}
-      suppressHydrationWarning
+      className={`${inter.variable} ${geologica.variable} light h-full antialiased`}
+      data-scroll-behavior="smooth"
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
-      <body className="font-sans antialiased selection:bg-brand-cyan selection:text-white">
+      <body className="flex min-h-full flex-col bg-background text-foreground">
         <LangProvider>
           <ModalProvider>{children}</ModalProvider>
         </LangProvider>

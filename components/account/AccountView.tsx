@@ -34,7 +34,7 @@ function SignOutButton({ label }: { label: string }) {
         await fetch("/api/auth/logout", { method: "POST" });
         window.location.assign("/");
       }}
-      className="text-sm font-semibold text-slate-500 hover:text-brand-blue transition-colors disabled:opacity-60"
+      className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors disabled:opacity-60"
     >
       {label}
     </button>
@@ -43,17 +43,17 @@ function SignOutButton({ label }: { label: string }) {
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="py-3 border-b border-slate-100 last:border-0 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-4">
-      <dt className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1 sm:mb-0">
+    <div className="py-3 border-b border-foreground/10 last:border-0 sm:grid sm:grid-cols-[10rem_1fr] sm:gap-4">
+      <dt className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1 sm:mb-0">
         {label}
       </dt>
-      <dd className="text-slate-700">{children}</dd>
+      <dd className="text-foreground">{children}</dd>
     </div>
   );
 }
 
 function Tags({ items }: { items: string[] }) {
-  if (items.length === 0) return <span className="text-slate-400">—</span>;
+  if (items.length === 0) return <span className="text-muted-foreground">—</span>;
   return (
     <div className="flex flex-wrap gap-2">
       {items.map((item) => (
@@ -71,8 +71,8 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <section className="glass-card rounded-3xl p-6 sm:p-8">
-      <h2 className="font-heading text-xl sm:text-2xl font-bold text-slate-900 mb-4">
+    <section className="rounded-2xl border-2 border-foreground/10 bg-background p-6 sm:p-8">
+      <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-4">
         {title}
       </h2>
       {children}
@@ -83,12 +83,12 @@ function Panel({
 function SignalLine({ signal }: { signal: Signal }) {
   const icon =
     signal.state === "matched" ? (
-      <Check className="w-4 h-4 text-brand-teal shrink-0 mt-0.5" />
+      <Check className="w-4 h-4 text-foreground shrink-0 mt-0.5" />
     ) : signal.state === "missed" ? (
-      <Close className="w-4 h-4 text-slate-300 shrink-0 mt-0.5" />
+      <Close className="w-4 h-4 text-foreground/30 shrink-0 mt-0.5" />
     ) : (
       <span
-        className="w-4 h-4 shrink-0 mt-0.5 text-slate-300 text-center leading-4"
+        className="w-4 h-4 shrink-0 mt-0.5 text-foreground/30 text-center leading-4"
         aria-hidden="true"
       >
         ?
@@ -100,7 +100,7 @@ function SignalLine({ signal }: { signal: Signal }) {
       {icon}
       <span
         className={
-          signal.state === "matched" ? "text-slate-700" : "text-slate-400"
+          signal.state === "matched" ? "text-foreground" : "text-muted-foreground"
         }
       >
         {signal.label}
@@ -114,37 +114,37 @@ function MentorMatchCard({ match }: { match: MemberMatch }) {
   const m = match.mentor;
 
   return (
-    <div className="rounded-2xl border border-slate-100 bg-white/70 p-5">
+    <div className="rounded-2xl border border-foreground/10 bg-background p-5">
       <div className="flex items-start justify-between gap-4 mb-3">
         <div className="min-w-0">
-          <h3 className="font-heading text-lg font-bold text-slate-900 truncate">
+          <h3 className="text-lg font-bold text-foreground truncate">
             {m.fullName}
           </h3>
-          <p className="text-sm font-semibold text-brand-teal">{m.role}</p>
+          <p className="text-sm font-semibold text-foreground">{m.role}</p>
         </div>
-        <span className="shrink-0 rounded-full bg-brand-teal/10 px-3 py-1 text-xs font-bold text-brand-teal">
+        <span className="shrink-0 rounded-full bg-foreground/10 px-3 py-1 text-xs font-bold text-foreground">
           {d.account.fit} {match.score}%
         </span>
       </div>
 
       <dl className="space-y-2 text-sm mb-4">
         <div>
-          <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <dt className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
             {d.account.labelExpertise}
           </dt>
-          <dd className="text-slate-600">{m.expertise.join(" · ") || "—"}</dd>
+          <dd className="text-muted-foreground">{m.expertise.join(" · ") || "—"}</dd>
         </div>
         <div>
-          <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <dt className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
             {d.account.labelIndustries}
           </dt>
-          <dd className="text-slate-600">{m.industries || "—"}</dd>
+          <dd className="text-muted-foreground">{m.industries || "—"}</dd>
         </div>
         <div>
-          <dt className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <dt className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
             {d.account.labelSupports}
           </dt>
-          <dd className="text-slate-600">{m.supports.join(" · ") || "—"}</dd>
+          <dd className="text-muted-foreground">{m.supports.join(" · ") || "—"}</dd>
         </div>
       </dl>
 
@@ -161,22 +161,22 @@ function StartupMatchCard({ startup }: { startup: StartupSummary }) {
   const { d } = useLang();
 
   return (
-    <div className="rounded-2xl border border-slate-100 bg-white/70 p-5">
-      <h3 className="font-heading text-lg font-bold text-slate-900 mb-2">
+    <div className="rounded-2xl border border-foreground/10 bg-background p-5">
+      <h3 className="text-lg font-bold text-foreground mb-2">
         {startup.startupName || "—"}
       </h3>
       <div className="flex flex-wrap gap-2 mb-3">
-        <Tag tone="blue">
+        <Tag>
           {d.account.labelStage}: {startup.stage}
         </Tag>
-        {startup.sector ? <Tag tone="teal">{startup.sector}</Tag> : null}
+        {startup.sector ? <Tag>{startup.sector}</Tag> : null}
       </div>
       {startup.description ? (
-        <p className="text-sm text-slate-600 leading-relaxed mb-3">
+        <p className="text-sm text-muted-foreground leading-relaxed mb-3">
           {startup.description}
         </p>
       ) : null}
-      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+      <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
         {d.account.labelNeeds}
       </p>
       <Tags items={startup.needs} />
@@ -233,19 +233,19 @@ export function AccountView({
   const nothing = !page.startup && !page.mentor;
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="bg-white border-b border-slate-200">
+    <div className="min-h-screen bg-background">
+      <header className="bg-background border-b border-foreground/10">
         <div className="max-w-5xl mx-auto px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
           <Link href="/" className="shrink-0">
             <BrandLogo className="h-10 sm:h-12" />
           </Link>
           <div className="flex items-center gap-4 sm:gap-6 min-w-0">
-            <span className="text-sm text-slate-500 truncate hidden sm:inline">
+            <span className="text-sm text-muted-foreground truncate hidden sm:inline">
               {email}
             </span>
             <Link
               href="/"
-              className="text-sm font-semibold text-slate-500 hover:text-brand-blue transition-colors whitespace-nowrap"
+              className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
             >
               {d.account.backToSite}
             </Link>
@@ -255,23 +255,23 @@ export function AccountView({
       </header>
 
       <main className="max-w-5xl mx-auto px-5 sm:px-6 py-8 sm:py-12 space-y-8">
-        <h1 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+        <h1 className="text-2xl sm:text-3xl font-bold text-foreground">
           {d.account.title}
         </h1>
 
         {nothing ? (
-          <p className="text-slate-500">{d.account.nothingYet}</p>
+          <p className="text-muted-foreground">{d.account.nothingYet}</p>
         ) : null}
 
         {page.startup ? (
           <>
             <StartupProfile startup={page.startup.startup} />
             <Panel title={d.account.startupMatches}>
-              <p className="text-sm text-slate-500 mb-5">
+              <p className="text-sm text-muted-foreground mb-5">
                 {d.account.introNote}
               </p>
               {page.startup.matches.length === 0 ? (
-                <p className="text-slate-500">{d.account.noMatches}</p>
+                <p className="text-muted-foreground">{d.account.noMatches}</p>
               ) : (
                 <div className="grid sm:grid-cols-2 gap-4">
                   {page.startup.matches.map((match) => (
@@ -287,11 +287,11 @@ export function AccountView({
           <>
             <MentorProfile mentor={page.mentor.mentor} />
             <Panel title={d.account.mentorMatches}>
-              <p className="text-sm text-slate-500 mb-5">
+              <p className="text-sm text-muted-foreground mb-5">
                 {d.account.introNote}
               </p>
               {page.mentor.startups.length === 0 ? (
-                <p className="text-slate-500">{d.account.noMatches}</p>
+                <p className="text-muted-foreground">{d.account.noMatches}</p>
               ) : (
                 <div className="grid sm:grid-cols-2 gap-4">
                   {page.mentor.startups.map((startup) => (

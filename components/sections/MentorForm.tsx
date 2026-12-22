@@ -52,12 +52,11 @@ export function MentorForm() {
       id="join-mentor"
       title={d.formMentor.title}
       sub={d.formMentor.sub}
-      className="bg-white/60 backdrop-blur-sm border-t border-white/30"
     >
       {status === "done" ? (
         <FormSuccess title={d.form.success} sub={d.form.successSub} />
       ) : (
-        <form onSubmit={onSubmit} noValidate className="relative z-10 space-y-6">
+        <form onSubmit={onSubmit} noValidate className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Input
               label={d.formMentor.fullName}
@@ -146,12 +145,12 @@ export function MentorForm() {
           </div>
 
           {errors.form ? (
-            <p className="text-sm text-rose-600 font-medium text-center">
+            <p className="text-sm text-destructive font-medium text-center">
               {errors.form}
             </p>
           ) : null}
 
-          <Button variant="submit" type="submit" disabled={status === "sending"}>
+          <Button type="submit" className="w-full" disabled={status === "sending"}>
             {status === "sending" ? d.form.sending : d.formMentor.submit}
           </Button>
         </form>

@@ -16,7 +16,7 @@ export function LogoutButton() {
       type="button"
       onClick={logout}
       disabled={busy}
-      className="text-sm font-semibold text-slate-500 hover:text-brand-blue transition-colors disabled:opacity-60"
+      className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors disabled:opacity-60"
     >
       Çıxış
     </button>

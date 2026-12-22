@@ -1,0 +1,79 @@
+/* =============================================================================
+ * DESIGN TOKENS — synced from Azerbaijan Startup Community Figma (node 2068:383)
+ * See docs/DESIGN-TOKENS.md for the sync workflow.
+ *
+ * RULES:
+ *  - Components must ONLY use semantic token utilities (e.g. bg-primary,
+ *    text-muted-foreground, rounded-card). Never hardcode hex/px in components.
+ *  - When syncing from Figma, REPLACE the values here only — names stay stable
+ *    so components never need to change.
+ * ============================================================================= */
+
+@theme {
+  /* ---- Colors ---------------------------------------------------------- */
+  --color-background: #eaeaeb;
+  --color-foreground: #141414;
+
+  --color-primary: #0f1012;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #e3e3e4;
+  --color-secondary-foreground: #141414;
+
+  --color-accent: #e3e3e4;
+  --color-accent-foreground: #141414;
+
+  --color-muted: #e3e3e4;
+  --color-muted-foreground: #696969;
+
+  --color-card: #e3e3e4;
+  --color-border: #dfddce;
+  --color-hairline: #e3e3e4; /* soft neutral card edge, Digital Minimalist style */
+  --color-input: #dfddce;
+  --color-ring: #141414;
+
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+
+  /* ---- Typography ------------------------------------------------------ */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--font-geologica), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 4rem;
+
+  /* ---- Radii ----------------------------------------------------------- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-card: 0.625rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* ---- Spacing --------------------------------------------------------- */
+  --spacing-gutter: 6.25rem;
+  --spacing-section: 5rem;
+
+  /* ---- Shadows --------------------------------------------------------- */
+  --shadow-card-rest: 0 2px 6px -2px rgb(84 84 84 / 0.08); /* subtle resting elevation */
+  --shadow-card: 0 20px 40px -20px rgb(84 84 84 / 0.1);
+  --shadow-elevated: 0 4px 5px rgb(0 0 0 / 0.35);
+  --shadow-elevated-hover: 0 10px 24px -8px rgb(0 0 0 / 0.4); /* button hover lift */
+
+  /* ---- Easing ---------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* enter/exit, reveals, press release */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* strong on-screen morph */
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1); /* gentle hover elevation */
+
+  /* ---- Breakpoints ----------------------------------------------------- */
+  --breakpoint-xs: 24rem;
+}

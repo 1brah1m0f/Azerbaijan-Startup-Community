@@ -1,11 +1,12 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/providers/LangProvider";
 import { useModal } from "@/components/providers/ModalProvider";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
-import { scrollToId } from "@/lib/scroll";
 
 type Mode = "login" | "signup";
 
@@ -23,6 +24,7 @@ const MIN_PASSWORD = 8;
 
 export function LoginModal() {
   const { d } = useLang();
+  const router = useRouter();
   const { isLoginOpen, role, closeLogin, setRole } = useModal();
 
   const [mode, setMode] = useState<Mode>("login");
@@ -131,15 +133,15 @@ export function LoginModal() {
 
   const goToRegistration = () => {
     closeLogin();
-    scrollToId(role === "mentor" ? "join-mentor" : "join-startup");
+    router.push(role === "mentor" ? "/join?as=mentor" : "/join");
   };
 
   const inputClasses =
-    "w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-teal focus:ring-2 focus:ring-brand-teal/20 outline-none transition-all bg-white text-slate-900 placeholder:text-slate-400";
+    "w-full rounded-md border border-foreground/15 bg-background px-3 py-2.5 text-base text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring";
 
   return (
     <div
-      className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-[rgba(18,42,61,0.6)] backdrop-blur-sm"
+      className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-foreground/60 backdrop-blur-sm"
       onClick={(event) => {
         if (event.target === event.currentTarget) closeLogin();
       }}
@@ -150,12 +152,12 @@ export function LoginModal() {
         aria-modal="true"
         aria-labelledby="auth-title"
         tabIndex={-1}
-        className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 sm:p-8 overflow-hidden outline-none animate-slide-up sm:animate-none border border-slate-200"
+        className="relative w-full max-w-md bg-background rounded-2xl shadow-card p-6 sm:p-8 overflow-hidden outline-none border border-foreground/10"
       >
         <button
           type="button"
           onClick={closeLogin}
-          className="absolute top-4 right-4 w-9 h-9 rounded-full border border-slate-200 bg-slate-50 flex items-center justify-center text-slate-500 hover:bg-slate-200 transition-colors"
+          className="absolute top-4 right-4 w-9 h-9 rounded-full border border-foreground/10 bg-background flex items-center justify-center text-muted-foreground hover:bg-secondary transition-colors"
           aria-label={d.auth.close}
         >
           ✕
@@ -167,23 +169,25 @@ export function LoginModal() {
           </div>
           <h3
             id="auth-title"
-            className="font-heading text-2xl font-bold text-slate-900"
+            className="text-2xl font-bold text-foreground"
           >
             {signup ? d.auth.signupTitle : d.auth.title}
           </h3>
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-sm text-muted-foreground mt-1">
             {signup ? d.auth.signupSubtitle : d.auth.subtitle}
           </p>
         </div>
 
-        <div className="flex rounded-full bg-slate-100 p-1 mb-5">
+        <div className="flex rounded-card bg-foreground/5 p-1 mb-5">
           <button
             type="button"
             onClick={() => setRole("startup")}
             aria-pressed={role === "startup"}
             className={cn(
-              "auth-role-btn flex-1 py-2 rounded-full text-sm font-semibold transition-all",
-              role === "startup" && "active",
+              "flex-1 rounded-md py-2 text-sm font-medium transition-colors",
+              role === "startup"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             {d.auth.roleStartup}
@@ -193,19 +197,21 @@ export function LoginModal() {
             onClick={() => setRole("mentor")}
             aria-pressed={role === "mentor"}
             className={cn(
-              "auth-role-btn flex-1 py-2 rounded-full text-sm font-semibold transition-all",
-              role === "mentor" && "active",
+              "flex-1 rounded-md py-2 text-sm font-medium transition-colors",
+              role === "mentor"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             {d.auth.roleMentor}
           </button>
         </div>
 
-        <form onSubmit={onSubmit} noValidate className="space-y-4 tab-fade" key={mode}>
+        <form onSubmit={onSubmit} noValidate className="space-y-4" key={mode}>
           <div className="space-y-1.5">
             <label
                 htmlFor="auth-email"
-                className="text-sm font-semibold text-slate-700"
+                className="text-sm font-semibold text-foreground"
               >
               {d.auth.email}
             </label>
@@ -223,11 +229,11 @@ export function LoginModal() {
           <div className="space-y-1.5">
             <label
               htmlFor="auth-password"
-              className="text-sm font-semibold text-slate-700 flex items-baseline gap-2"
+              className="text-sm font-semibold text-foreground flex items-baseline gap-2"
             >
               <span>{d.auth.password}</span>
               {signup ? (
-                <span className="text-xs font-normal text-slate-400">
+                <span className="text-xs font-normal text-muted-foreground">
                   {d.auth.passwordHint}
                 </span>
               ) : null}
@@ -245,12 +251,12 @@ export function LoginModal() {
 
           {error ? (
             <div className="space-y-2 text-center">
-              <p className="text-sm text-rose-600 font-medium">{error}</p>
+              <p className="text-sm text-destructive font-medium">{error}</p>
               {offerForm ? (
                 <button
                   type="button"
                   onClick={goToRegistration}
-                  className="text-sm text-brand-teal font-semibold hover:text-brand-blue transition-colors"
+                  className="text-sm text-foreground font-semibold hover:text-foreground transition-colors"
                 >
                   {d.auth.goToForm}
                 </button>
@@ -258,25 +264,21 @@ export function LoginModal() {
             </div>
           ) : null}
 
-          <button
-            type="submit"
-            disabled={sending}
-            className="w-full relative group overflow-hidden bg-gradient-to-r from-brand-teal via-brand-cyan to-brand-blue bg-[length:200%_auto] text-white font-semibold py-3.5 rounded-xl transition-all duration-300 shadow-lg shadow-brand-cyan/20 hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0"
-          >
+          <Button type="submit" disabled={sending} className="w-full">
             {sending
               ? d.form.sending
               : signup
                 ? d.auth.signup
                 : d.auth.submit}
-          </button>
+          </Button>
         </form>
 
-        <p className="text-center text-sm text-slate-500 mt-4">
+        <p className="text-center text-sm text-muted-foreground mt-4">
           <span>{signup ? d.auth.haveAccount : d.auth.noAccount} </span>
           <button
             type="button"
             onClick={() => switchMode(signup ? "login" : "signup")}
-            className="text-brand-teal font-semibold hover:text-brand-blue transition-colors"
+            className="text-foreground font-semibold hover:text-foreground transition-colors"
           >
             {signup ? d.auth.backToLogin : d.auth.signup}
           </button>

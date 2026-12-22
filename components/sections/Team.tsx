@@ -2,53 +2,43 @@
 
 import Image from "next/image";
 import { useLang } from "@/components/providers/LangProvider";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/components/ui/Reveal";
+import { Section } from "@/components/ui/Section";
 import { team } from "@/data/team";
 
 export function Team() {
   const { d } = useLang();
 
   return (
-    <section id="about" className="relative z-10 py-12 md:py-16 bg-white">
-      <div className="max-w-5xl mx-auto px-5 sm:px-6">
-        <SectionHeading
-          eyebrow={d.team.eyebrow}
-          title={d.team.title}
-          sub={d.team.sub}
-          eyebrowClassName="text-brand-blue"
-          className="mb-10 md:mb-12"
-        />
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {team.map((member) => (
-            <div key={member.name} className="group reveal">
-              <div className="relative overflow-hidden rounded-2xl mb-4 aspect-square bg-slate-100 shadow-lg">
+    <Section id="team" title={d.team.title} sub={d.team.sub}>
+      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+        {team.map((member, index) => (
+          <Reveal key={member.name} delay={index * 70}>
+            <article className="group flex flex-col gap-5">
+              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-secondary">
                 <Image
                   src={member.photo}
                   alt={member.name}
                   fill
-                  sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 300px"
-                  className="object-cover object-top transform group-hover:scale-105 transition-transform duration-500"
-                />
-                <div
-                  className={`absolute inset-0 bg-gradient-to-t ${member.overlay} via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
-                  aria-hidden="true"
+                  sizes="(min-width: 1024px) 340px, (min-width: 640px) 45vw, 100vw"
+                  className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
               </div>
-              <h3 className="font-heading text-xl font-bold text-slate-900">
-                {member.name}
-              </h3>
-              <p className="text-brand-teal font-semibold text-sm mb-1">
-                {member.role}
-              </p>
-              <p className="text-slate-500 text-xs mb-2">{member.org}</p>
-              <p className="text-slate-600 leading-relaxed text-sm">
-                {d.team.bios[member.bioKey]}
-              </p>
-            </div>
-          ))}
-        </div>
+              <div className="flex flex-col gap-1">
+                <h3 className="text-[18.8px] font-medium leading-[30px] tracking-[-0.376px]">
+                  {member.name}
+                </h3>
+                <p className="text-[14px] font-medium">
+                  {member.role} · {member.org}
+                </p>
+                <p className="text-[15px] leading-[22px] text-muted-foreground">
+                  {d.team.bios[member.bioKey]}
+                </p>
+              </div>
+            </article>
+          </Reveal>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }

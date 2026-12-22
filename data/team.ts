@@ -15,7 +15,6 @@ export const team: readonly TeamMember[] = [
     org: "CEO, Holberton School Azerbaijan",
     photo: "/logos/fixed_logos/1769061902323.png",
     bioKey: "shamsi",
-    overlay: "from-brand-blue/70",
   },
   {
     name: "Fehruz Jabrayilov",
@@ -23,7 +22,6 @@ export const team: readonly TeamMember[] = [
     org: "Azerbaijan Startup Community",
     photo: "/logos/fixed_logos/1721919816220.jpg",
     bioKey: "fehruz",
-    overlay: "from-brand-teal/70",
   },
   {
     name: "Mehin Mustafazadeh",
@@ -31,7 +29,6 @@ export const team: readonly TeamMember[] = [
     org: "Azerbaijan Startup Community",
     photo: "/logos/fixed_logos/1777623008804.png",
     bioKey: "mehin",
-    overlay: "from-brand-violet/70",
   },
 ];
 
