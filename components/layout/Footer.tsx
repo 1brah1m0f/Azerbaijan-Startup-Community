@@ -1,78 +1,51 @@
 "use client";
 
+import Image from "next/image";
 import { useLang } from "@/components/providers/LangProvider";
-import { BrandLogo } from "@/components/ui/BrandLogo";
-import { Instagram, LinkedIn } from "@/components/ui/Icons";
-import { scrollToId } from "@/lib/scroll";
+import { LandingContainer } from "@/components/ui/LandingContainer";
 
-const LINKS = [
-  { id: "about", key: "about" },
-  { id: "opportunities", key: "opportunities" },
-  { id: "startups", key: "startups" },
-  { id: "mentors", key: "mentors" },
-  { id: "apply", key: "contact" },
+const SOCIAL = [
+  {
+    href: "https://www.instagram.com/azerbaijanstartupcommunity_",
+    icon: "/landing/instagram.svg",
+    label: "Instagram",
+  },
+  {
+    href: "https://www.linkedin.com/company/azerbaijan-start-up-community",
+    icon: "/landing/linkedin.svg",
+    label: "LinkedIn",
+  },
 ] as const;
 
 export function Footer() {
   const { d } = useLang();
 
   return (
-    <footer className="relative z-10 bg-white border-t border-slate-200 pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
-          <a
-            href="#hero"
-            className="group"
-            onClick={(event) => {
-              event.preventDefault();
-              scrollToId("hero");
-            }}
-          >
-            <BrandLogo className="h-24 sm:h-32 transition-transform duration-500 group-hover:scale-110" />
-          </a>
-
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-8 font-medium text-slate-500">
-            {LINKS.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                className="hover:text-brand-blue transition-colors"
-                onClick={(event) => {
-                  event.preventDefault();
-                  scrollToId(link.id);
-                }}
-              >
-                {d.footer[link.key]}
-              </a>
-            ))}
-          </div>
-
-          <div className="flex gap-4">
+    <footer className="mt-auto border-t border-border bg-background">
+      <LandingContainer className="flex flex-col items-center gap-5 py-5 md:flex-row md:justify-between">
+        <div className="flex items-center gap-5 md:gap-10">
+          {SOCIAL.map((social) => (
             <a
-              href="https://www.instagram.com/azerbaijanstartupcommunity_"
+              key={social.label}
+              href={social.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-gradient-to-br hover:from-violet-500 hover:via-pink-500 hover:to-brand-cyan hover:text-white hover:scale-110 transition-all duration-300"
-              aria-label={d.footer.instagram}
+              aria-label={social.label}
+              className="transition-[opacity,transform] duration-200 ease-soft hover:-translate-y-0.5 hover:opacity-80 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              <Instagram className="w-5 h-5" />
+              <Image src={social.icon} alt="" width={20} height={20} aria-hidden className="size-5" />
             </a>
-            <a
-              href="https://www.linkedin.com/company/azerbaijan-start-up-community"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-brand-blue hover:text-white hover:scale-110 transition-all duration-300"
-              aria-label={d.footer.linkedin}
-            >
-              <LinkedIn className="w-5 h-5" />
-            </a>
-          </div>
+          ))}
         </div>
 
-        <div className="text-center text-slate-400 text-sm mt-8 border-t border-slate-100 pt-8">
-          <p>{d.footer.copy}</p>
+        <div className="flex items-center gap-1.5 text-sm leading-[22px] tracking-[-0.14px] text-foreground">
+          <span>{d.footer.poweredBy}</span>
+          <Image src="/landing/LogoLuhive.svg" alt="" width={12} height={12} aria-hidden />
+          <span className="font-brand text-base font-medium tracking-[-0.64px]">
+            Luhive
+          </span>
         </div>
-      </div>
+      </LandingContainer>
     </footer>
   );
 }

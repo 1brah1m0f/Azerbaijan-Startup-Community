@@ -1,6 +1,6 @@
 import "server-only";
 
-import { normaliseEmail, privilegedClient } from "./auth";
+import { emailPattern, privilegedClient } from "./auth";
 import { rankMentors, type MentorMatch } from "./matching";
 import type { MentorRecord, StartupRecord } from "./records";
 
@@ -57,7 +57,7 @@ async function ownRows(table: string, email: string): Promise<Row[]> {
   const { data, error } = await privilegedClient()
     .from(table)
     .select("*")
-    .ilike("email", normaliseEmail(email))
+    .ilike("email", emailPattern(email))
     .order("received_at", { ascending: false });
 
   if (error) throw new Error(`Could not read ${table}: ${error.message}`);

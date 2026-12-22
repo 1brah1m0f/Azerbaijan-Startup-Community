@@ -45,6 +45,4 @@ export type TeamMember = {
   photo: string;
   /** Key into `dictionary.team.bios`. */
   bioKey: "shamsi" | "fehruz" | "mehin";
-  /** Tailwind gradient used for the hover overlay. */
-  overlay: string;
 };

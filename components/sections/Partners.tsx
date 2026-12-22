@@ -1,54 +1,42 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
 import { useLang } from "@/components/providers/LangProvider";
+import { Reveal } from "@/components/ui/Reveal";
+import { Section, cardClasses } from "@/components/ui/Section";
 import { partners } from "@/data/partners";
-import { useBrandRipple } from "@/hooks/useMotion";
+import { cn } from "@/lib/cn";
 
 export function Partners() {
   const { d } = useLang();
-  const containerRef = useRef<HTMLDivElement>(null);
-  useBrandRipple(containerRef);
 
   return (
-    <section
-      id="partners"
-      className="relative z-10 py-16 bg-white/60 backdrop-blur-sm border-y border-white/30"
-    >
-      <div className="max-w-7xl mx-auto px-6 mb-8 text-center">
-        <h2 className="text-sm font-bold text-slate-400 uppercase tracking-widest reveal">
-          {d.partners.title}
-        </h2>
-      </div>
-
-      <div
-        ref={containerRef}
-        className="max-w-4xl mx-auto px-6 grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-5"
-      >
-        {partners.map((partner) => (
-          <a
-            key={partner.name}
-            href={partner.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="partner-card brand-link group rounded-2xl glass-card h-28 sm:h-32 flex flex-col items-center justify-center gap-2 p-5 hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 overflow-hidden"
-          >
-            <div className="logo-well relative w-full h-12">
-              <Image
-                src={partner.logo}
-                alt={partner.alt}
-                fill
-                sizes="(max-width: 640px) 40vw, 200px"
-                className="object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
-            <span className="text-[11px] font-semibold text-slate-400 group-hover:text-slate-600 transition-colors">
-              {partner.name}
-            </span>
-          </a>
+    <Section id="partners" title={d.partners.title}>
+      <div className="grid grid-cols-2 gap-5 md:gap-6 lg:grid-cols-4">
+        {partners.map((partner, index) => (
+          <Reveal key={partner.name} delay={index * 70}>
+            <a
+              href={partner.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(cardClasses, "group items-center justify-center gap-3")}
+            >
+              <div className="relative h-12 w-full">
+                <Image
+                  src={partner.logo}
+                  alt={partner.alt}
+                  fill
+                  sizes="200px"
+                  className="object-contain opacity-60 grayscale transition-[filter,opacity] duration-500 ease-soft group-hover:opacity-100 group-hover:grayscale-0"
+                />
+              </div>
+              <span className="text-xs font-medium text-muted-foreground">
+                {partner.name}
+              </span>
+            </a>
+          </Reveal>
         ))}
       </div>
-    </section>
+    </Section>
   );
 }

@@ -43,7 +43,7 @@ function Card({
   return (
     <article
       className={cn(
-        "bg-white rounded-2xl border border-slate-200 p-6 space-y-4",
+        "bg-background rounded-2xl border border-foreground/10 p-6 space-y-4",
         className,
       )}
     >
@@ -54,11 +54,11 @@ function Card({
 
 function Empty({ title, sub }: { title: string; sub: string }) {
   return (
-    <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center">
-      <p className="font-heading text-lg font-semibold text-slate-700">
+    <div className="bg-background rounded-2xl border border-dashed border-foreground/25 p-12 text-center">
+      <p className="text-lg font-semibold text-foreground">
         {title}
       </p>
-      <p className="text-sm text-slate-500 mt-2">{sub}</p>
+      <p className="text-sm text-muted-foreground mt-2">{sub}</p>
     </div>
   );
 }
@@ -67,8 +67,8 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
   if (!value) return null;
   return (
     <div className="flex gap-3 text-sm">
-      <span className="text-slate-400 shrink-0 w-28">{label}</span>
-      <span className="text-slate-700 min-w-0">{value}</span>
+      <span className="text-muted-foreground shrink-0 w-28">{label}</span>
+      <span className="text-foreground min-w-0">{value}</span>
     </div>
   );
 }
@@ -77,7 +77,7 @@ function Mail({ address }: { address: string }) {
   return (
     <a
       href={`mailto:${address}`}
-      className="text-brand-blue hover:text-brand-cyan transition-colors break-all"
+      className="text-foreground hover:text-foreground transition-colors break-all"
     >
       {address}
     </a>
@@ -87,9 +87,9 @@ function Mail({ address }: { address: string }) {
 /** Teal for what lined up, grey for what did not, a dash for what is unknown. */
 function SignalLine({ signal }: { signal: Signal }) {
   const marker = {
-    matched: "bg-brand-teal",
-    missed: "border border-slate-300",
-    unknown: "border border-dashed border-slate-300",
+    matched: "bg-primary",
+    missed: "border border-foreground/25",
+    unknown: "border border-dashed border-foreground/25",
   }[signal.state];
 
   return (
@@ -101,7 +101,7 @@ function SignalLine({ signal }: { signal: Signal }) {
       <span
         className={cn(
           "text-sm",
-          signal.state === "matched" ? "text-slate-700" : "text-slate-400",
+          signal.state === "matched" ? "text-foreground" : "text-muted-foreground",
         )}
       >
         {signal.label}
@@ -113,10 +113,10 @@ function SignalLine({ signal }: { signal: Signal }) {
 function ScoreBadge({ score }: { score: number }) {
   const tone =
     score >= 70
-      ? "bg-brand-teal/10 text-brand-teal"
+      ? "bg-foreground/10 text-foreground"
       : score >= 40
-        ? "bg-brand-blue/10 text-brand-blue"
-        : "bg-slate-100 text-slate-500";
+        ? "bg-foreground/10 text-foreground"
+        : "bg-secondary text-muted-foreground";
 
   return (
     <span
@@ -143,17 +143,17 @@ function StartupCard({
     <Card>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="font-heading text-lg font-bold text-slate-900">
+          <h3 className="text-lg font-bold text-foreground">
             {startup.startupName || startup.fullName}
           </h3>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-muted-foreground">
             {startup.startupName ? `${startup.fullName} · ` : ""}
             {formatDate(startup.receivedAt)}
           </p>
         </div>
         <div className="flex flex-wrap gap-1.5 justify-end">
-          <Tag tone="blue">{startup.stage}</Tag>
-          {startup.sector ? <Tag tone="teal">{startup.sector}</Tag> : null}
+          <Tag>{startup.stage}</Tag>
+          {startup.sector ? <Tag>{startup.sector}</Tag> : null}
         </div>
       </div>
 
@@ -174,13 +174,13 @@ function StartupCard({
         <Row label="Haqqında" value={startup.description} />
       </div>
 
-      <div className="pt-4 border-t border-slate-100 space-y-4">
-        <h4 className="text-sm font-semibold text-slate-700">
+      <div className="pt-4 border-t border-foreground/10 space-y-4">
+        <h4 className="text-sm font-semibold text-foreground">
           Uyğun mentorlar
         </h4>
 
         {matches.length === 0 ? (
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-muted-foreground">
             Hələ mentor müraciəti yoxdur, ona görə təklif göstərilmir.
           </p>
         ) : (
@@ -188,14 +188,14 @@ function StartupCard({
             {matches.map((match) => (
               <li
                 key={match.mentor.id}
-                className="rounded-xl bg-slate-50 p-4 space-y-3"
+                className="rounded-xl bg-background p-4 space-y-3"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-semibold text-slate-800">
+                    <p className="font-semibold text-foreground">
                       {match.mentor.fullName}
                     </p>
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-muted-foreground">
                       {match.mentor.role || "Vəzifə göstərilməyib"}
                     </p>
                   </div>
@@ -210,7 +210,7 @@ function StartupCard({
 
                 <p className="text-sm">
                   <Mail address={match.mentor.email} />
-                  <span className="text-slate-400">
+                  <span className="text-muted-foreground">
                     {" "}
                     · ayda {match.mentor.availability} saat
                   </span>
@@ -229,15 +229,15 @@ function MentorCard({ mentor }: { mentor: MentorRecord }) {
     <Card>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="font-heading text-lg font-bold text-slate-900">
+          <h3 className="text-lg font-bold text-foreground">
             {mentor.fullName}
           </h3>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-muted-foreground">
             {mentor.role ? `${mentor.role} · ` : ""}
             {formatDate(mentor.receivedAt)}
           </p>
         </div>
-        <Tag tone="teal">ayda {mentor.availability} saat</Tag>
+        <Tag>ayda {mentor.availability} saat</Tag>
       </div>
 
       <div className="space-y-1.5">
@@ -260,7 +260,7 @@ function MentorCard({ mentor }: { mentor: MentorRecord }) {
             mentor.supports.length ? (
               <span className="flex flex-wrap gap-1.5">
                 {mentor.supports.map((item) => (
-                  <Tag key={item} tone="blue">
+                  <Tag key={item}>
                     {item}
                   </Tag>
                 ))}
@@ -277,7 +277,7 @@ function MentorCard({ mentor }: { mentor: MentorRecord }) {
                 href={mentor.linkedin}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="text-brand-blue hover:text-brand-cyan transition-colors break-all"
+                className="text-foreground hover:text-foreground transition-colors break-all"
               >
                 {mentor.linkedin}
               </a>
@@ -294,15 +294,15 @@ function BusinessCard({ inquiry }: { inquiry: BusinessRecord }) {
     <Card>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="font-heading text-lg font-bold text-slate-900">
+          <h3 className="text-lg font-bold text-foreground">
             {inquiry.company || inquiry.name}
           </h3>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-muted-foreground">
             {inquiry.company ? `${inquiry.name} · ` : ""}
             {formatDate(inquiry.receivedAt)}
           </p>
         </div>
-        <Tag tone="blue">{inquiry.topic}</Tag>
+        <Tag>{inquiry.topic}</Tag>
       </div>
 
       <div className="space-y-1.5">
@@ -332,12 +332,12 @@ function TabLink({
       className={cn(
         "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold border transition-colors",
         active
-          ? "bg-brand-blue text-white border-brand-blue"
-          : "bg-white text-slate-600 border-slate-200 hover:border-brand-cyan hover:text-brand-teal",
+          ? "bg-primary text-white border-primary"
+          : "bg-background text-muted-foreground border-foreground/10 hover:border-foreground/40 hover:text-foreground",
       )}
     >
       {label}
-      <span className={cn("tabular-nums", active ? "text-white/70" : "text-slate-400")}>
+      <span className={cn("tabular-nums", active ? "text-white/70" : "text-muted-foreground")}>
         {count}
       </span>
     </a>
@@ -356,14 +356,14 @@ export function AdminView({
   business: BusinessRecord[];
 }) {
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
+    <div className="min-h-screen bg-background">
+      <header className="border-b border-foreground/10 bg-background">
         <div className="max-w-5xl mx-auto px-6 py-5 flex items-start justify-between gap-4">
           <div>
-            <h1 className="font-heading text-xl font-bold text-slate-900">
+            <h1 className="text-xl font-bold text-foreground">
               Müraciətlər
             </h1>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-muted-foreground">
               Uyğunluq təklifdir — seçimi sən edirsən.
             </p>
           </div>
@@ -396,7 +396,7 @@ export function AdminView({
 
           <a
             href={`/api/admin/export?type=${tab}`}
-            className="text-sm font-semibold text-slate-500 hover:text-brand-blue transition-colors"
+            className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
           >
             CSV yüklə
           </a>

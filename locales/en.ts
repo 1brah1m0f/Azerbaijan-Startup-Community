@@ -12,25 +12,17 @@ export const en: Dictionary = {
   },
 
   nav: {
-    startups: "Startups",
-    mentors: "Mentors",
-    opportunities: "Opportunities",
     about: "About",
     login: "Log In",
-    joinStartup: "Join as a startup",
-    joinMentor: "Become a mentor",
-    menu: "Menu",
     switchLang: "Dili dəyiş / Switch language",
-    toggleTheme: "Day / night mode",
   },
 
   hero: {
-    titleLead: "If you have an idea, you are",
-    titleAccent: "in the right place.",
-    sub: "From the idea stage to growing startups — we bring founders, mentors and the ecosystem's opportunities together.",
-    ctaStartup: "Join as a startup",
-    ctaMentor: "Join as a mentor",
-    note: "Only have an idea? That is enough to join.",
+    title: "Where Azerbaijan's Startups Come to Grow",
+    description:
+      "Building a startup is hard. Finding the right community shouldn't be. Join hundreds of founders already shaping Azerbaijan's tech scene.",
+    joinNow: "Join Now",
+    browseStartups: "Browse Startups",
   },
 
   stage: {
@@ -79,20 +71,59 @@ export const en: Dictionary = {
   },
 
   startups: {
-    eyebrow: "Ecosystem",
-    title: "ASC Startup Network",
-    sub: "An open database of startups built in Azerbaijan. Explore them by sector, stage and the support they are looking for.",
-    filterAll: "All",
-    filterStage: "Stage",
-    filterSector: "Sector",
-    filterLooking: "Looking for",
-    labelStage: "Stage",
-    labelLooking: "Looking for",
-    website: "Website",
-    todo: "To be confirmed",
-    empty: "No startups match these filters.",
-    bottomTitle: "Let your startup be seen here.",
-    cta: "Add your startup",
+    title: "Startups",
+    sub: "Discover who's building, or add your own startup to the map.",
+    seeMore: "See More",
+  },
+
+  events: {
+    title: "Events & Meetups",
+    sub: "Stay in the loop with startup events, meetups, and networking nights.",
+    seeMore: "See More",
+    items: [
+      {
+        title: "Startup Demo Day",
+        description: "Let's connect and grow together!",
+      },
+      {
+        title: "Founders Coffee",
+        description: "Casual morning meetup for first-time founders.",
+      },
+      {
+        title: "Investor Night",
+        description: "Pitch your idea to angels and early-stage funds.",
+      },
+      {
+        title: "Product Workshop",
+        description: "Hands-on session on shipping your MVP faster.",
+      },
+      {
+        title: "Women in Tech",
+        description: "Stories and networking with women building startups.",
+      },
+      {
+        title: "Hack Weekend",
+        description: "48 hours to build, ship, and demo a new product.",
+      },
+      {
+        title: "Growth Talks",
+        description: "Tactics for finding your first thousand users.",
+      },
+      {
+        title: "Design Meetup",
+        description: "Craft, critique, and the details that make products shine.",
+      },
+      {
+        title: "Community Mixer",
+        description: "End-of-month gathering for the whole ecosystem.",
+      },
+    ],
+  },
+
+  join: {
+    startup: "Startup",
+    mentor: "Mentor",
+    business: "Business",
   },
 
   mentors: {
@@ -291,14 +322,7 @@ export const en: Dictionary = {
   },
 
   footer: {
-    about: "About",
-    opportunities: "Opportunities",
-    startups: "Startups",
-    mentors: "Mentors",
-    contact: "Contact",
-    copy: "© 2026 Azerbaijan Startup Community. All rights reserved.",
-    instagram: "Instagram",
-    linkedin: "LinkedIn",
+    poweredBy: "Powered by",
   },
 
   account: {

@@ -43,13 +43,13 @@ export function AdminLogin() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-50 px-6">
-      <div className="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-sm p-8 space-y-6">
+    <main className="min-h-screen flex items-center justify-center bg-background px-6">
+      <div className="w-full max-w-sm bg-background rounded-2xl border border-foreground/10 shadow-sm p-8 space-y-6">
         <div className="space-y-2">
-          <h1 className="font-heading text-2xl font-bold text-slate-900">
+          <h1 className="text-2xl font-bold text-foreground">
             Müraciətlər
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-muted-foreground">
             Davam etmək üçün parolu daxil et.
           </p>
         </div>
@@ -64,7 +64,7 @@ export function AdminLogin() {
             error={error}
             required
           />
-          <Button variant="submit" type="submit" disabled={busy || !password}>
+          <Button type="submit" className="w-full" disabled={busy || !password}>
             {busy ? "Yoxlanılır…" : "Daxil ol"}
           </Button>
         </form>

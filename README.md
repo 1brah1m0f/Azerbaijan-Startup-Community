@@ -1,7 +1,18 @@
 # Azerbaijan Startup Community — website
 
-Single-page site for ASC. Two conversion goals: **join as a startup** and
-**join as a mentor**. Everything else on the page supports one of those two.
+Site for ASC. Two conversion goals: **join as a startup** and **join as a
+mentor**.
+
+| Page | Holds |
+| --- | --- |
+| `/` | Hero, startups, events |
+| `/about` | Stages, why join, mentors, opportunities, partners, team |
+| `/join` | The three forms; `?as=mentor` and `?as=business` open the other two |
+| `/account`, `/admin` | Member page and submissions panel |
+
+The look is defined by the design tokens in `styles/tokens.css` (Tailwind CSS
+v4). Change colors, radii and shadows there, not in components. The event cards
+come from `events.items` in the two locale files.
 
 Built with Next.js (App Router), TypeScript and Tailwind CSS. Deploys to
 Vercel with no configuration.
@@ -114,40 +125,22 @@ can be filtered and matched without parsing free text.
 
 ### Log in
 
-`/api/auth/login` is a placeholder. There is no account system yet, so it
-validates the shape of the credentials, records the attempt without the
-password, and the modal tells the visitor that log in is not enabled and points
-them at the registration form. Replace the body of that route when
-authentication is added.
+Accounts use Supabase Auth. Only an email that already appears in the startup
+or mentor submissions can open one; the member page is at `/account`.
 
 ---
 
 ## Project structure
 
 ```
-app/
-  layout.tsx          fonts, metadata, providers
-  page.tsx            section order for the whole page
-  globals.css         design-system CSS (surfaces, reveals, orbs, chips)
-  api/                route handlers for the forms and the login stub
-components/
-  layout/             header, footer, background effects
-  sections/           one file per section of the page
-  ui/                 buttons, fields, chips, headings, icons
-  modal/              the log in modal
-  providers/          language and modal context
-data/                 editable content lists
-locales/              az.ts and en.ts
-hooks/                scroll reveal, tilt, particles, form submission
-lib/                  options (enums), schemas, submissions, helpers
-public/logos/         every image the site uses
-scripts/              check-forbidden.mjs
+app/          pages (/, /about, /join, /account, /admin) and api route handlers
+components/   layout, sections, ui, modal, providers, account, admin
+styles/       tokens.css, the design tokens
+data/         editable content lists
+locales/      az.ts and en.ts
+lib/          options (enums), schemas, submissions, auth, helpers
+public/       landing/ holds the design's images, logos/ the brand logos
 ```
-
-The page order is set in one place, `app/page.tsx`:
-
-Hero → Stage → Startup Value → Startup Network → Mentor → Opportunities →
-Partners → Team → Final CTA → Startup form → Mentor form → Business inquiries
 
 ---
 

@@ -54,12 +54,11 @@ export function StartupForm() {
       id="join-startup"
       title={d.formStartup.title}
       sub={d.formStartup.sub}
-      className="bg-slate-50 border-t border-slate-200"
     >
       {status === "done" ? (
         <FormSuccess title={d.form.success} sub={d.form.successSub} />
       ) : (
-        <form onSubmit={onSubmit} noValidate className="relative z-10 space-y-6">
+        <form onSubmit={onSubmit} noValidate className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Input
               label={d.formStartup.fullName}
@@ -144,12 +143,12 @@ export function StartupForm() {
           />
 
           {errors.form ? (
-            <p className="text-sm text-rose-600 font-medium text-center">
+            <p className="text-sm text-destructive font-medium text-center">
               {errors.form}
             </p>
           ) : null}
 
-          <Button variant="submit" type="submit" disabled={status === "sending"}>
+          <Button type="submit" className="w-full" disabled={status === "sending"}>
             {status === "sending" ? d.form.sending : d.formStartup.submit}
           </Button>
         </form>
